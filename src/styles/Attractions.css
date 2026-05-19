@@ -1,0 +1,99 @@
+.attractions {
+  padding: 6rem 2rem;
+  background: var(--bg-light);
+}
+
+.attractions-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.attractions-title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--dark-green);
+}
+
+.attractions-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 4rem;
+}
+
+.attractions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.attraction-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.attraction-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.attraction-card:hover::before {
+  transform: scaleX(1);
+}
+
+.attraction-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.attraction-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.attraction-card:hover .attraction-icon {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.attraction-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--dark-green);
+}
+
+.attraction-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .attractions {
+    padding: 4rem 1.5rem;
+  }
+
+  .attractions-title {
+    font-size: 2.5rem;
+  }
+
+  .attractions-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
